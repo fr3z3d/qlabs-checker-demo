@@ -18,16 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@qlabsofficial">
 <link rel="icon" href="qlabs-white.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebApplication","name":"Quantum exposure address checker","url":"https://qlabs.tech/check","applicationCategory":"SecurityApplication","operatingSystem":"Any","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"qLABS","url":"https://qlabs.tech"}},
  {"@type":"FAQPage","mainEntity":[
-  {"@type":"Question","name":"If my address is exposed, are my funds at risk today?","acceptedAnswer":{"@type":"Answer","text":"No. No quantum computer today can do this. Exposure tells you which coins would be first in line once one can, so it is worth planning ahead rather than worrying now."}},
-  {"@type":"Question","name":"Does \"not detected\" mean my address is safe?","acceptedAnswer":{"@type":"Answer","text":"No. It means we found no public key on-chain. A key can also be revealed off-chain, for example when you sign a message to log in to an app, and we can't see that."}},
+  {"@type":"Question","name":"If my address is exposed, are my funds at risk today?","acceptedAnswer":{"@type":"Answer","text":"No. No quantum computer today can do this. Exposure tells you which coins could be at risk once one can, so it is worth planning ahead rather than worrying now."}},
+  {"@type":"Question","name":"Does \"hidden\" mean my address is safe?","acceptedAnswer":{"@type":"Answer","text":"Not for good. It means we found no public key on-chain. A key can also be revealed off-chain, for example when you sign a message to log in to an app, and we can't see that."}},
   {"@type":"Question","name":"Which chains does the checker cover?","acceptedAnswer":{"@type":"Answer","text":"Bitcoin, Solana and these EVM chains: HyperEVM, Ethereum, Arbitrum, Base, BNB Chain, Optimism and Polygon. An EVM address uses the same key on every EVM chain, so one exposed chain means it is exposed on all of them."}},
   {"@type":"Question","name":"Why is every Solana address exposed?","acceptedAnswer":{"@type":"Answer","text":"On Solana the address is the public key. That is a design choice, not a mistake, and Solana developers are working on a staged move to post-quantum signatures."}},
-  {"@type":"Question","name":"Will moving to a new address fix it?","acceptedAnswer":{"@type":"Answer","text":"On Bitcoin, coins at an address that has never spent keep their key hidden until that address spends. On EVM chains a new account is exposed again the first time it sends, so the lasting fix is an extra signature that quantum computers can't forge."}},
+  {"@type":"Question","name":"Will moving to a new address fix it?","acceptedAnswer":{"@type":"Answer","text":"On Bitcoin and EVM chains a new address is exposed again the first time it sends. A fresh wallet without any on-chain activity does not reveal its public key and is thus not exposed to quantum attacks. Another possible fix for EVM chains is to hold funds in a quantum-safe vault by qVAULT.xyz, which adds an additional quantum-safe pair of keys. Even if the public key of such an address is exposed, a quantum attacker could not withdraw the funds from the vault. It works today for HYPE and qONE on HyperEVM."}},
+  {"@type":"Question","name":"How can I protect my company's assets?","acceptedAnswer":{"@type":"Answer","text":"For qVAULT.xyz technology usage in a corporate setting, please get in touch with us."}},
   {"@type":"Question","name":"What about Bitcoin's earliest coins?","acceptedAnswer":{"@type":"Answer","text":"In 2009 and 2010, many coins were paid straight to a public key (pay-to-public-key) instead of an address. Those keys are public, and some don't show up when you look up the address. We flag the best-known case, the genesis block."}},
   {"@type":"Question","name":"Do you store my address?","acceptedAnswer":{"@type":"Answer","text":"No. The check runs in your browser. We only count anonymous totals, such as how many Bitcoin checks came back exposed, never the address."}}
  ]}
@@ -39,8 +40,9 @@
 @font-face{font-family:"Neue Machina";src:url("fonts/NeueMachina-Bold.otf") format("opentype");font-weight:700;font-display:swap}
 :root{
   --black:#000; --ink:#0B0C0B; --panel:#131513; --line:#2A2E28; --off:#E9EBE8; --muted:#9A9F97;
-  --lime:#B9F02B; --amber:#F2C060; --violet:#A98BFF; --sky:#7FD3F0; --red:#FF7A6B;
-  --display:"Neue Machina","Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --lime:#B9F02B; --amber:#FF5A4A; --violet:#A98BFF; --sky:#7FD3F0; --red:#FF7A6B;
+  --display:"Neue Machina","Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"Inter",system-ui,sans-serif;
+  --fs-small:14px; --fs-body:16px;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -50,18 +52,18 @@ body{margin:0;background:var(--black);color:var(--off);font:16px/1.6 var(--body)
 main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top img{height:30px;width:auto}
-.top a.small{font-size:14px;text-decoration:none}
+.top a.small{font-size:var(--fs-small);text-decoration:none}
 h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.1;text-wrap:balance}
 h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--lime)}
-h2{font-size:24px} h3{font-size:17px}
+h2{font-size:24px} h3{font-size:var(--fs-body);font-family:var(--body);font-weight:600}
 p{margin:0}
 .lede{color:var(--muted);max-width:60ch;margin-top:14px}
 .tool{display:flex;flex-direction:column;gap:14px}
 form{display:flex;gap:10px;flex-wrap:wrap}
 .field{flex:1 1 360px;min-width:0;position:relative;display:flex}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-input#addr{flex:1;min-width:0;background:var(--ink);color:var(--off);border:1px solid var(--line);border-radius:10px;padding:15px 80px 15px 16px;font:15px var(--mono)}
+input#addr{flex:1;min-width:0;background:var(--ink);color:var(--off);border:1px solid var(--line);border-radius:10px;padding:15px 80px 15px 16px;font:var(--fs-body) var(--body);font-variant-numeric:tabular-nums}
 input#addr:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(185,240,43,.18)}
 .inbtn{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--panel);color:var(--off);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:500 13px var(--body);cursor:pointer}
 .inbtn:hover{border-color:var(--lime)}
@@ -69,33 +71,41 @@ button.go{flex:0 0 auto;background:var(--lime);color:#000;border:0;border-radius
 @media (max-width:520px){button.go{flex:1 1 100%}}
 button.go:disabled{opacity:.6;cursor:progress}
 button:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
-.examples button{background:transparent;border:1px solid var(--line);color:var(--off);border-radius:999px;padding:4px 11px;font:500 13px var(--body);cursor:pointer}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:var(--fs-small);color:var(--muted)}
+.examples button{background:transparent;border:1px solid var(--line);color:var(--off);border-radius:999px;padding:5px 12px;font:500 var(--fs-small) var(--body);cursor:pointer}
 .examples button:hover{border-color:var(--lime)}
-.privacy{font-size:13px;color:var(--muted)}
+.privacy{font-size:var(--fs-small);color:var(--muted)}
 .card{border:1px solid var(--line);background:rgba(19,21,19,.92);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
 .card:focus{outline:none}
-.card.exposed{border-color:rgba(242,192,96,.55)}
+.card.exposed{border-color:rgba(255,90,74,.6)}
 .card.not_detected{border-color:rgba(185,240,43,.45)}
 .card.no_key{border-color:rgba(127,211,240,.45)}
 .verdict{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.chip{font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:999px;color:#000}
+.chip{font:700 13px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;color:#000}
+.chip.exposed{color:#fff}
 .chip.exposed{background:var(--amber)} .chip.not_detected{background:var(--lime)} .chip.unknown{background:var(--violet)} .chip.no_key{background:var(--sky)}
-.verdict h2{font-size:21px}
-.meta{font:13px var(--mono);color:var(--muted);word-break:break-all}
+.verdict h2{font-size:22px}
+.meta{font-size:var(--fs-small);color:var(--muted);word-break:break-all}
 .rows{display:flex;flex-direction:column}
 .row{display:grid;grid-template-columns:120px 1fr;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
-.row .c{font:600 13px var(--body)}
-.row .s{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
-.row p{font-size:15px}
+.row .c{font:600 var(--fs-small) var(--body)}
+.row .s{font:700 var(--fs-small) var(--body);text-transform:uppercase;letter-spacing:.06em}
+.row p{font-size:var(--fs-body)}
 .s.exposed{color:var(--amber)} .s.not_detected{color:var(--lime)} .s.unknown{color:var(--violet)} .s.no_key{color:var(--sky)}
 @media (max-width:520px){.row{grid-template-columns:1fr}}
 .notes{display:flex;flex-direction:column;gap:8px;color:var(--off)}
-.next{background:var(--ink);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
-a.cta{align-self:flex-start;background:var(--lime);color:#000;text-decoration:none;font:700 14px var(--display);padding:10px 16px;border-radius:8px}
-.after{display:flex;gap:10px;flex-wrap:wrap}
-.after button,.after a{background:transparent;border:1px solid var(--line);color:var(--off);border-radius:8px;padding:7px 12px;font:500 14px var(--body);cursor:pointer;text-decoration:none}
-.after button:hover,.after a:hover{border-color:var(--lime)}
+.next{background:var(--ink);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.next ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.next li::marker{color:var(--lime);font-weight:700}
+button.link{background:none;border:0;padding:0;color:var(--lime);font:inherit;text-decoration:underline;cursor:pointer}
+a.cta{align-self:flex-start;background:var(--lime);color:#000;text-decoration:none;font:700 var(--fs-small) var(--display);padding:12px 18px;border-radius:8px}
+.after{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding-top:6px}
+.after button{background:transparent;border:1.5px solid var(--off);color:var(--off);border-radius:10px;padding:12px 18px;font:600 var(--fs-body) var(--body);cursor:pointer}
+.after button:hover{border-color:var(--lime);color:var(--lime)}
+.after a.share{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:#000;border-radius:10px;padding:12px 22px;font:700 var(--fs-body) var(--display);text-decoration:none;box-shadow:0 0 0 4px rgba(185,240,43,.18)}
+.after a.share:hover{filter:brightness(1.08)}
+.after a.share svg{width:18px;height:18px;fill:#000}
+@media (max-width:520px){.after button,.after a.share{flex:1 1 100%;justify-content:center}}
 .err{color:var(--amber)}
 .alert{border:1px solid var(--red);background:rgba(255,122,107,.08);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
 .alert strong{color:var(--red);font-family:var(--display)}
@@ -104,16 +114,16 @@ a.cta{align-self:flex-start;background:var(--lime);color:#000;text-decoration:no
 @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
 .explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
 .explain div{border-top:2px solid var(--lime);padding-top:12px;display:flex;flex-direction:column;gap:6px}
-.explain p{color:var(--muted);font-size:15px}
+.explain p{color:var(--muted);font-size:var(--fs-body)}
 .tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small)}
 th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:400 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+th{font:600 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 details{border-top:1px solid var(--line);padding:14px 0}
 details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font:600 16px var(--body)}
+summary{cursor:pointer;font:600 var(--fs-body) var(--body)}
 details p{color:var(--muted);margin-top:8px}
-footer{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+footer{font-size:var(--fs-small);color:var(--muted);display:flex;flex-direction:column;gap:6px}
 a{color:var(--lime)}
 </style>
 </head>
@@ -127,7 +137,7 @@ a{color:var(--lime)}
   <section class="tool" aria-labelledby="h">
     <div>
       <h1 id="h">Is your crypto address <em>exposed</em> to quantum attacks?</h1>
-      <p class="lede">Paste a Bitcoin, EVM or Solana address. We check whether its public key is already visible on-chain, which is what a future quantum computer would need to forge a signature.</p>
+      <p class="lede">Paste an EVM, Solana or Bitcoin address. We check whether its public key is already visible on-chain, which is what a future quantum computer could use to derive a private key and get access to the funds held by this address.</p>
     </div>
     <form id="f" autocomplete="off">
       <div class="field">
@@ -154,7 +164,7 @@ a{color:var(--lime)}
     <div class="explain">
       <div><h3>Your key signs</h3><p>Wallets prove ownership with a digital signature made by a private key. Most chains use ECDSA or EdDSA.</p></div>
       <div><h3>The public key leaks</h3><p>Sending a transaction usually puts your public key on-chain for good. Some address types show it from the start.</p></div>
-      <div><h3>Quantum changes the maths</h3><p>A large enough quantum computer could work back from a public key to the private key. Today's machines can't.</p></div>
+      <div><h3>Quantum changes the maths</h3><p>A large enough quantum computer could work back from a public key to the private key and get access to the funds held by the exposed address. This is a future risk, and you can protect against it now.</p></div>
     </div>
     <div class="tbl"><table>
       <thead><tr><th>Address</th><th>When the public key becomes visible</th></tr></thead>
@@ -170,12 +180,13 @@ a{color:var(--lime)}
 
   <section aria-labelledby="faq" style="display:flex;flex-direction:column;gap:6px">
     <h2 id="faq" style="margin-bottom:8px">Questions</h2>
-    <details><summary>If my address is exposed, are my funds at risk today?</summary><p>No. No quantum computer today can do this. Exposure tells you which coins would be first in line once one can, so it's worth planning ahead rather than worrying now.</p></details>
-    <details><summary>Does "not detected" mean my address is safe?</summary><p>No. It means we found no public key on-chain. A key can also be revealed off-chain, for example when you sign a message to log in to an app, and we can't see that.</p></details>
+    <details><summary>If my address is exposed, are my funds at risk today?</summary><p>No. No quantum computer today can do this. Exposure tells you which coins could be at risk once one can, so it's worth planning ahead rather than worrying now.</p></details>
+    <details><summary>Does "hidden" mean my address is safe?</summary><p>Not for good. It means we found no public key on-chain. A key can also be revealed off-chain, for example when you sign a message to log in to an app, and we can't see that.</p></details>
     <details><summary>Which chains does the checker cover?</summary><p>Bitcoin, Solana and these EVM chains: HyperEVM, Ethereum, Arbitrum, Base, BNB Chain, Optimism and Polygon. An EVM address uses the same key on every EVM chain, so one exposed chain means it is exposed on all of them.</p></details>
     <details><summary>Why is every Solana address exposed?</summary><p>On Solana the address is the public key. That's a design choice, not a mistake, and Solana developers are working on a staged move to post-quantum signatures.</p></details>
-    <details><summary>Will moving to a new address fix it?</summary><p>On Bitcoin, coins at an address that has never spent keep their key hidden until that address spends. On EVM chains a new account is exposed again the first time it sends, so the lasting fix is an extra signature that quantum computers can't forge. qVAULT.xyz adds one (FN-DSA, Falcon) on top of your wallet, today for $HYPE and $qONE on HyperEVM.</p></details>
+    <details><summary>Will moving to a new address fix it?</summary><p>On Bitcoin and EVM chains a new address is exposed again the first time it sends. A fresh wallet without any on-chain activity does not reveal its public key and is thus not exposed to quantum attacks.</p><p>Another possible fix for EVM chains is to hold funds in a quantum-safe vault by qVAULT.xyz, which adds an additional quantum-safe pair of keys. Even if the public key of such an address is exposed, a quantum attacker could not withdraw the funds from the vault. It works today for $HYPE and $qONE on HyperEVM.</p></details>
     <details><summary>What about Bitcoin's earliest coins?</summary><p>In 2009 and 2010, many coins were paid straight to a public key (pay-to-public-key) instead of an address. Those keys are public, and some don't show up when you look up the address. We flag the best-known case, the genesis block.</p></details>
+    <details><summary>How can I protect my company's assets?</summary><p>For qVAULT.xyz technology usage in a corporate setting, please get in touch with us: <a href="https://x.com/qlabsofficial">message @qlabsofficial</a>.</p></details>
     <details><summary>Do you store my address?</summary><p>No. The check runs in your browser. We only count anonymous totals, such as how many Bitcoin checks came back exposed, never the address.</p></details>
   </section>
 
@@ -191,53 +202,67 @@ a{color:var(--lime)}
   const $ = (s) => document.querySelector(s);
   const form = $("#f"), input = $("#addr"), go = $("#go"), out = $("#result"), paste = $("#paste");
   const PAGE = "https://qlabs.tech/check";
-  const LABEL = { exposed: "Exposed", not_detected: "Not detected", unknown: "Unknown", no_key: "No key" };
+  const LABEL = { exposed: "Exposed", not_detected: "Hidden", unknown: "Unknown", no_key: "No key" };
   const HEAD = {
-    exposed: "This address's public key is visible on-chain.",
-    not_detected: "We found no public key for this address on-chain.",
+    exposed: "This address has revealed its public key.",
+    not_detected: "This address hasn't revealed its public key yet.",
     unknown: "We can't tell from on-chain data alone.",
     no_key: "This address has no private key to expose."
   };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const QV = (content) => "https://qvault.xyz/?utm_source=qlabs&utm_medium=checker&utm_campaign=address_check&utm_content=" + content;
+  const RECHECK = '<button type="button" class="link recheck">check it here</button>';
+  const VAULT_WHY = "It adds a second, post-quantum signature (Falcon, FN-DSA) on top of your wallet. To withdraw from the vault you need both your wallet key and your quantum-safe key. A quantum computer can crack the first, but not the second.";
   const FOLLOW = '<a href="https://x.com/qlabsofficial">@qlabsofficial</a>';
 
   function nextStep(r) {
+    const box = (items, cta) => '<div class="next"><h3>What you can do</h3><ol>' + items.map((i) => "<li>" + i + "</li>").join("") + "</ol>" + (cta || "") + "</div>";
+    const CTA = (c) => '<a class="cta" href="' + QV(c) + '">Quantum protect your crypto in 3 clicks</a>';
     if (r.status === "exposed" && r.family === "evm")
-      return '<div class="next"><h3>What you can do</h3><p>On EVM chains every account that sends is exposed, so a new address only helps until you use it. qVAULT.xyz adds a second, post-quantum signature (FN-DSA, Falcon) on top of your wallet. Today it covers $HYPE and $qONE on HyperEVM.</p><a class="cta" href="' + QV("evm_exposed") + '">Quantum protect your crypto in 3 clicks</a></div>';
+      return box(["Move your funds to a fresh wallet. Use it only to hold funds and don't send any transactions from it, so its public key stays hidden. If you're unsure, " + RECHECK + ".",
+        'Use <a href="' + QV("evm_exposed_text") + '">qVAULT.xyz</a> (currently supporting $HYPE and $qONE on HyperEVM). ' + VAULT_WHY], CTA("evm_exposed"));
     if (r.status === "not_detected" && r.family === "evm")
-      return '<div class="next"><p>Your key will be exposed the first time this account sends. If it will hold $HYPE or $qONE long term, <a href="' + QV("evm_not_detected") + '">qVAULT.xyz</a> adds a post-quantum signature from the start.</p></div>';
+      return box(["Keep this wallet for holding. Use it only to receive and hold funds, and don't send any transactions from it, so its public key stays hidden. Use a different wallet for sending funds, trading and app logins. If you're unsure, " + RECHECK + ".",
+        'Use <a href="' + QV("evm_hidden_text") + '">qVAULT.xyz</a> if you want extra security (currently supporting $HYPE and $qONE on HyperEVM). ' + VAULT_WHY], CTA("evm_not_detected"));
     if (r.status === "exposed" && r.family === "bitcoin")
-      return '<div class="next"><h3>What you can do</h3><p>No quantum computer can do this today, so there is time to plan. Coins at an address that has never spent keep their key hidden until it spends. qVAULT.xyz doesn\'t support Bitcoin yet: follow ' + FOLLOW + ' for news.</p></div>';
+      return box(["Move your coins to a fresh address and don't spend from it, so its public key stays hidden. If you're unsure, " + RECHECK + ". (Taproot addresses, bc1p…, always show their key, so use a bc1q… address.)",
+        "qVAULT.xyz doesn't support Bitcoin yet. Follow " + FOLLOW + " for news."]);
+    if (r.status === "not_detected" && r.family === "bitcoin")
+      return box(["Keep this address for holding. Don't spend from it, so its public key stays hidden. Use a different address for sending. If you're unsure, " + RECHECK + "."]);
     if (r.status === "exposed" && r.family === "solana")
       return '<div class="next"><h3>What you can do</h3><p>Nothing urgent: this applies to every Solana wallet. Follow ' + FOLLOW + ' to see how Solana and qVAULT.xyz move to post-quantum signatures.</p></div>';
     return "";
   }
 
-  /* EVM: show chains that matter in full; fold the quiet ones into one line. */
+  /* EVM: one key controls the address on every EVM chain, so wallet chains share one status (Ada, 1 Dec).
+     Chains where the address is a smart contract, or that didn't answer, keep their own line. */
   function rowsHtml(r) {
     const row = (name, status, why) => '<div class="row"><span class="c">' + esc(name) + '</span><div><div class="s ' + status + '">' + LABEL[status] + "</div><p>" + esc(why) + "</p></div></div>";
     const chains = r.chains || [];
     if (r.family !== "evm") return chains.map((c) => row(c.chain, c.status, c.why)).join("");
-    const exposed = chains.filter((c) => c.status === "exposed");
-    const unknown = chains.filter((c) => c.status === "unknown");
-    const quiet = chains.filter((c) => c.status === "not_detected").map((c) => c.chain);
+    const own = chains.filter((c) => c.status === "unknown");
+    const wallet = chains.filter((c) => c.status !== "unknown");
+    const name = wallet.length === chains.length ? "All " + chains.length + " chains" : wallet.map((c) => c.chain).join(", ");
     let html = "";
-    if (exposed.length) {
-      const top = exposed.slice().sort((a, b) => (b.nonce || 0) - (a.nonce || 0))[0];
-      const why = exposed.length === 1 ? top.why
-        : "This account has signed transactions on " + (exposed.length === chains.length ? "every chain we checked" : "these chains") + (top.nonce ? " (" + top.nonce.toLocaleString("en-US") + " on " + top.chain + ")" : "") + ". The first one revealed its public key.";
-      html += row(exposed.length === chains.length ? "All " + chains.length + " chains" : exposed.map((c) => c.chain).join(", "), "exposed", why);
+    if (wallet.length && r.status === "exposed") {
+      const exposed = wallet.filter((c) => c.status === "exposed").sort((a, b) => (b.nonce || 0) - (a.nonce || 0));
+      const top = exposed[0];
+      const where = exposed.length === 1 ? top.chain : exposed.map((c) => c.chain).join(", ");
+      const why = "This account has signed transactions on " + where + (top && top.nonce ? " (" + top.nonce.toLocaleString("en-US") + " on " + top.chain + ")" : "") + ". The first one revealed the public key. The same key is used on every EVM chain, so it is exposed on all of them.";
+      html += row(name, "exposed", why);
+    } else if (wallet.length) {
+      html += row(name, "not_detected", "No transactions sent yet.");
     }
-    html += unknown.map((c) => row(c.chain, c.status, c.why)).join("");
-    if (quiet.length) html += row(quiet.length === chains.length ? "All " + chains.length + " chains" : quiet.join(", "), "not_detected", "No transactions sent from this account" + (quiet.length > 1 ? " on these chains." : " here."));
+    html += own.map((c) => row(c.chain, c.status, c.why)).join("");
     return html;
   }
 
   function shareBar() {
-    const text = "I just checked whether my wallet's public key is already visible on-chain, the thing a future quantum computer would need. Check yours:";
-    const x = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PAGE + "?utm_source=x&utm_medium=share&utm_campaign=address_check");
-    return '<div class="after"><button type="button" id="again">Check another address</button><a href="' + x + '" target="_blank" rel="noopener">Share the checker on X</a></div>';
+    const text = "Could a quantum computer hack your wallet? Just checked mine. Takes 5 seconds. Check yours:";
+    /* Plain link (Ada, 1 Dec). Visits from X still show in GA4 as referral traffic from t.co / x.com. */
+    const x = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PAGE);
+    const logo = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
+    return '<div class="after"><a class="share" href="' + x + '" target="_blank" rel="noopener">' + logo + 'Share on X</a><button type="button" id="again">Check another address</button></div>';
   }
 
   function render(r, addr) {
@@ -249,13 +274,15 @@ a{color:var(--lime)}
     }
     if (r.status === "invalid") { out.innerHTML = '<p class="err">' + esc(r.reason) + "</p>"; return; }
     const notes = (r.notes || []).map((n) => "<p>" + esc(n) + "</p>").join("");
-    const extra = r.status === "not_detected" ? "<p>That's not a guarantee: a key can also be revealed off-chain, for example by signing a message to log in to an app.</p>"
-      : r.status === "exposed" ? "<p>A large enough quantum computer could, in future, use a visible public key to forge signatures for this address. No such computer exists today, and nothing has been stolen.</p>" : "";
+    const extra = r.status === "not_detected" ? "<p>Your public key is revealed the first time this account sends a transaction or signs a message, for example to log in to an app. Message signatures happen off-chain, so this checker can't see them.</p>"
+      : r.status === "exposed" ? "<p>A large enough quantum computer could use this public key to derive the address's private key and move its funds. Your funds are safe today. This is a future risk, and you can protect against it now.</p>" : "";
     out.innerHTML = '<div class="card ' + r.status + '" tabindex="-1"><div class="verdict"><span class="chip ' + r.status + '">' + LABEL[r.status] + "</span><h2>" + HEAD[r.status] + '</h2></div><p class="meta">' + esc(r.type) + " · " + esc(addr) + "</p>" + extra
       + '<div class="rows">' + rowsHtml(r) + "</div>" + (notes ? '<div class="notes">' + notes + "</div>" : "") + nextStep(r) + shareBar() + "</div>";
     out.firstChild.focus({ preventScroll: true });
     out.firstChild.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
-    $("#again").addEventListener("click", () => { input.value = ""; out.innerHTML = ""; input.focus(); });
+    const reset = () => { input.value = ""; out.innerHTML = ""; input.scrollIntoView({ block: "center" }); input.focus(); };
+    $("#again").addEventListener("click", reset);
+    out.querySelectorAll(".recheck").forEach((b) => b.addEventListener("click", reset));
   }
 
   let busy = false;
