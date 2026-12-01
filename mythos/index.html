@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mythos Challenge | qVAULT.xyz</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="About US$100,000 in qVAULT.xyz. The wallet's classic private key is public. 30 days to try to move the funds.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../qlabs-white.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"Neue Machina";src:url("../fonts/NeueMachina-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Neue Machina";src:url("../fonts/NeueMachina-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{--black:#000;--ink:#0B0C0B;--panel:#131513;--line:#2A2E28;--off:#E9EBE8;--muted:#9A9F97;--lime:#B9F02B;--red:#FF5A4A;--violet:#6A25F6;
+  --display:"Neue Machina",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#000}
+body{margin:0;background:#000;color:var(--off);font:16px/1.6 var(--body);
+  background-image:radial-gradient(60% 40% at 85% 0%,rgba(185,240,43,.16),transparent 70%);background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.draft{background:#FFD84D;color:#000;font:600 14px/1.45 var(--body);padding:10px 16px}
+.draft b{font-weight:700}
+.draft summary{cursor:pointer}
+.draft ul{margin:8px 0 4px;padding-left:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px 0}
+header img{height:30px}
+header .with{font-size:14px;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,7vw,72px);letter-spacing:-.01em}
+h1 em,h2 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(26px,4vw,38px)}
+h3{font-size:18px}
+p{margin:0}
+.eyebrow{font:400 14px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:18px}
+.hero{padding:40px 0 56px;display:flex;flex-direction:column;gap:22px}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--off);max-width:62ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:10px;padding:13px 22px;font:700 15px var(--display);text-decoration:none;cursor:pointer;border:0}
+.btn.main{background:var(--lime);color:#000}
+.btn.ghost{background:transparent;color:var(--off);border:1.5px solid var(--off)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn svg{width:17px;height:17px;fill:currentColor}
+section{padding:56px 0;border-top:1px solid var(--line)}
+.live{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:26px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile .k{font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.tile .v{font:700 clamp(26px,3.4vw,36px)/1.1 var(--display);color:#fff;font-variant-numeric:tabular-nums}
+.tile .v.lime{color:var(--lime)}
+.tile .s{font-size:14px;color:var(--muted)}
+.mono{font:500 14px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--off)}
+.keyrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.keyrow .mono{flex:1 1 280px}
+.copy{background:transparent;border:1.5px solid var(--line);color:var(--off);border-radius:8px;padding:0 14px;font:600 14px var(--body);cursor:pointer;min-height:42px}
+.copy:hover{border-color:var(--lime)}
+.badge{display:inline-block;font:700 12px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px}
+.badge.red{background:var(--red);color:#fff}.badge.lime{background:var(--lime);color:#000}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:26px}
+.step{border-top:2px solid var(--lime);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.step .n{font:400 44px/1 var(--display);color:var(--lime)}
+.step p{color:var(--muted)}
+.locks{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:26px}
+@media (max-width:700px){.locks{grid-template-columns:1fr}.plus{justify-self:center}}
+.lock{border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.lock.open{border-color:rgba(255,90,74,.6)}
+.lock.closed{border-color:rgba(185,240,43,.6)}
+.lock p{color:var(--muted)}
+.plus{align-self:center;font:700 36px var(--display);color:var(--lime)}
+.result{margin-top:16px;background:var(--ink);border-left:3px solid var(--lime);padding:14px 18px;border-radius:0 10px 10px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:22px}
+.two p+p{margin-top:12px}
+.muted{color:var(--muted)}
+.tbc{background:rgba(255,216,77,.12);border:1px dashed #FFD84D;color:#FFE58A;border-radius:6px;padding:1px 6px;font-size:.92em}
+.rules{margin:22px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.rules li::marker{color:var(--lime);font-weight:700}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:24px}
+.who div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.who span{font-size:14px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:600 17px var(--body)}
+details p{color:var(--muted);margin-top:8px;max-width:70ch}
+.cta-band{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer{padding:40px 0 64px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line)}
+a{color:var(--lime)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="draft">
+  <details>
+    <summary><b>DRAFT for review, not public.</b> Text from the 17 Nov release. Yellow boxes are details still to confirm. Tap to see the list.</summary>
+    <ul>
+      <li>Launch date and time (UTC). The countdown starts from it.</li>
+      <li>Chain and vault address (assumed HyperEVM), and which assets make up the ~US$100,000.</li>
+      <li>The classic private key, published at launch.</li>
+      <li>What counts as a successful attempt, and what happens to funds someone manages to move.</li>
+      <li>Official terms and legal review (01 Quantum is TSXV-listed). Rules section is a placeholder.</li>
+      <li>Where it lives: a page on qVAULT.xyz or its own domain.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="wrap">
+<header>
+  <img src="../qlabs-white.svg" alt="qLABS">
+  <span class="with">qLABS &times; 01 Quantum (TSXV: ONE)</span>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">The Mythos Challenge</div>
+    <h1>The private key is public.<br><em>Try to move the funds.</em></h1>
+  </div>
+  <p class="lede">About US$100,000 in digital assets sits in qVAULT.xyz. We publish the wallet's classic private key, as if Q-Day had arrived. For 30 days, anyone can try to take the funds. The only thing standing in the way is a post-quantum signature.</p>
+  <div class="btns">
+    <a class="btn main" href="#live">See the live vault</a>
+    <a class="btn ghost" href="#how">How it works</a>
+  </div>
+</div>
+
+<section id="live" aria-labelledby="live-h">
+  <h2 id="live-h">Live</h2>
+  <div class="live">
+    <div class="tile">
+      <span class="k">Time left</span>
+      <span class="v lime" id="countdown">Starts soon</span>
+      <span class="s" id="cd-note">Launch date to be announced at qVAULT.xyz</span>
+    </div>
+    <div class="tile">
+      <span class="k">Still in the vault</span>
+      <span class="v" id="balance">~US$100,000</span>
+      <span class="s">Read live from the chain <span class="tbc">feed TBC</span></span>
+    </div>
+    <div class="tile">
+      <span class="k">Funds moved by anyone</span>
+      <span class="v" id="moved">US$0</span>
+      <span class="s">Every attempt is public on-chain</span>
+    </div>
+  </div>
+  <div class="two">
+    <div class="tile">
+      <span class="k">Classic private key (ECDSA) <span class="badge red">Public</span></span>
+      <div class="keyrow"><div class="mono" id="pk">Revealed at launch <span class="tbc">TBC</span></div><button class="copy" type="button" data-copy="pk">Copy</button></div>
+      <span class="s">This is the key a quantum computer would one day recover. Here, you get it for free.</span>
+    </div>
+    <div class="tile">
+      <span class="k">Vault address <span class="badge lime">Protected</span></span>
+      <div class="keyrow"><div class="mono" id="vault">0x… <span class="tbc">TBC, HyperEVM</span></div><button class="copy" type="button" data-copy="vault">Copy</button></div>
+      <span class="s"><a href="#" id="explorer">View on the block explorer</a> <span class="tbc">link TBC</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>We deposit</h3><p>qLABS puts about US$100,000 in digital assets into qVAULT.xyz.</p></div>
+    <div class="step"><span class="n">2</span><h3>We publish the key</h3><p>We make the original wallet's classic private key public, as if Q-Day had arrived.</p></div>
+    <div class="step"><span class="n">3</span><h3>You try</h3><p>For 30 days, anyone can try to reach the assets. You don't deposit anything. The countdown and the balance stay public the whole time.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="why-h">
+  <h2 id="why-h">Why the funds should stay put: <em>two locks</em></h2>
+  <div class="locks">
+    <div class="lock open">
+      <span class="badge red" style="align-self:flex-start">Lock 1 · given away</span>
+      <h3>The classic wallet key</h3>
+      <p>The ECDSA key almost every crypto wallet uses today. A large enough quantum computer could work it out from the public key. In this challenge we simply publish it.</p>
+    </div>
+    <div class="plus" aria-hidden="true">+</div>
+    <div class="lock closed">
+      <span class="badge lime" style="align-self:flex-start">Lock 2 · still closed</span>
+      <h3>The quantum-safe key</h3>
+      <p>qVAULT.xyz adds a second, post-quantum signature (Falcon, FN-DSA) on top of the wallet. A withdrawal needs both signatures, so the classic key alone can't move anything.</p>
+    </div>
+  </div>
+  <p class="result">That is the whole point: show, in public and with real money, what happens on Q-Day to assets that have a post-quantum lock, and to those that don't.</p>
+</section>
+
+<section aria-labelledby="qday-h">
+  <h2 id="qday-h">What this simulates</h2>
+  <div class="two">
+    <div>
+      <p>Most blockchains and wallets rely on elliptic-curve cryptography. Once a wallet sends a transaction, its public key is on-chain for good. A sufficiently powerful quantum computer could use that public key to derive the private key. The day that becomes possible is called Q-Day.</p>
+      <p>Nobody can do it today. The Mythos Challenge skips ahead: it hands out the classic key on day one, so you can see what holds.</p>
+    </div>
+    <div>
+      <p>qVAULT.xyz was developed using 01 Quantum's patent-pending post-quantum cryptography technology, the Quantum Crypto Wrapper (QCW) and Quantum DeFi Wrapper (QDW). They add post-quantum signatures to existing blockchains, so you don't have to move to a new chain.</p>
+      <p class="muted">Want to know if your own wallet's key is already public? <a href="../">Check your address in 5 seconds</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="rules-h">
+  <h2 id="rules-h">How to take part</h2>
+  <ol class="rules">
+    <li>Watch the vault address above. The classic private key is published here at launch.</li>
+    <li>Try to move any of the assets out of the vault during the 30 days. <span class="tbc">Allowed methods and what counts as success TBC</span></li>
+    <li>Every transaction is public, so every attempt is visible on the block explorer.</li>
+    <li>Official terms and conditions apply. <span class="tbc">Terms link TBC</span></li>
+  </ol>
+</section>
+
+<section aria-labelledby="who-h">
+  <h2 id="who-h">Who is behind it</h2>
+  <div class="who">
+    <div><h3>01 Quantum Inc.</h3><span>TSXV: ONE · OTCQB: OONEF. Post-quantum cryptography company behind IronCAP and the technology in qVAULT.xyz. CEO Andrew Cheung.</span></div>
+    <div><h3>qLABS</h3><span>Quantum-native Web3 foundation. Builds qVAULT.xyz; native token $qONE. President Tony G.</span></div>
+    <div><h3>Advisers</h3><span>Dr. Edoardo Persichetti, co-author of HQC, selected by NIST. Aaron Moore, former CTO of QuSecure.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="faq-h">
+  <h2 id="faq-h" style="margin-bottom:14px">Questions</h2>
+  <details><summary>Is the private key really public?</summary><p>Yes. At launch we publish the original wallet's classic ECC private key on this page. That is the scenario we want to test: a world where that key is no longer secret.</p></details>
+  <details><summary>Do I need to deposit anything or sign up?</summary><p>No. You don't deposit anything. Anyone can watch, and anyone can try.</p></details>
+  <details><summary>When does it start?</summary><p>The Mythos Challenge goes live in the coming weeks. The launch date will be announced at qVAULT.xyz and on <a href="https://x.com/qlabsofficial">@qlabsofficial</a>.</p></details>
+  <details><summary>What if someone moves the funds?</summary><p><span class="tbc">TBC with 01 Quantum and legal.</span> Every transaction is on-chain, so the result is public either way.</p></details>
+  <details><summary>Is this a real quantum computer attack?</summary><p>No quantum computer today can break a wallet key. The challenge simulates Q-Day by giving the classic key away, which is the end result such an attack would produce.</p></details>
+  <details><summary>Can I protect my own crypto the same way?</summary><p>Yes. qVAULT.xyz works today for $HYPE and $qONE on HyperEVM. It adds the same post-quantum signature on top of your wallet. Protect your crypto in 3 clicks at <a href="https://qvault.xyz">qVAULT.xyz</a>.</p></details>
+</section>
+
+<section>
+  <div class="cta-band">
+    <div><h2 style="font-size:26px">Follow the 30 days live</h2><p class="muted" style="margin-top:6px">Countdown, balance and every attempt, as they happen.</p></div>
+    <div class="btns">
+      <a class="btn main" href="https://x.com/qlabsofficial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>Follow @qlabsofficial</a>
+      <a class="btn ghost" href="https://qvault.xyz">Open qVAULT.xyz</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>The Mythos Challenge is run by qLABS with 01 Quantum Inc. Details are subject to the official terms. This page is for information only and is not financial or investment advice. Statements about the challenge are forward-looking and may change.</p>
+  <p><a href="https://qlabs.tech">qlabs.tech</a> · <a href="https://qvault.xyz">qVAULT.xyz</a> · <a href="https://01com.com">01com.com</a> · Media: media@qlabs.tech</p>
+</footer>
+</div>
+
+<script>
+/* Set START to the launch time (UTC, ISO format) when it is announced. Until then the page shows "Starts soon". */
+const START = null; // e.g. "2026-12-15T15:00:00Z"
+const DAYS = 30;
+(function () {
+  const cd = document.getElementById("countdown"), note = document.getElementById("cd-note");
+  function tick() {
+    if (!START) return;
+    const start = Date.parse(START), end = start + DAYS * 864e5, now = Date.now();
+    const target = now < start ? start : end;
+    let ms = Math.max(0, target - now);
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4);
+    cd.textContent = now >= end ? "Finished" : d + "d " + String(h).padStart(2, "0") + "h " + String(m).padStart(2, "0") + "m";
+    note.textContent = now < start ? "Until the key is published" : now < end ? "Until the challenge ends" : "The 30 days are over";
+  }
+  tick(); setInterval(tick, 30000);
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    const t = document.getElementById(b.dataset.copy).innerText.replace(/\s*TBC.*$/, "");
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500); } catch (e) {}
+  }));
+})();
+</script>
+</body>
+</html>
