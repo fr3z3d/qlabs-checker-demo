@@ -326,7 +326,7 @@
     else if (chains.some((c) => c.status === "unknown")) status = "unknown";
     const notes = [];
     const exposedOn = chains.filter((c) => c.status === "exposed").map((c) => c.chain);
-    if (status === "exposed" && exposedOn.length < chains.length) notes.push("The same key controls this address on every EVM chain, so it is exposed on all of them, including chains where it hasn't sent anything yet.");
+    /* The "same key on every EVM chain" point is in the result row itself (Ada, 1 Dec). */
     if (status === "unknown" && chains.some((c) => c.contract)) notes.push("Smart-contract wallets are only as strong as the keys that sign for them. Check those signer addresses too.");
     if (status === "unknown" && chains.every((c) => !c.contract) && chains.some((c) => c.failed)) notes.push("Some networks didn't answer, so we can't give a full result. Try again in a minute.");
     if (status === "not_detected" && core.role === "user") notes.push("This address has a Hyperliquid (HyperCore) account. Trades there can be signed by an API wallet, so we don't count them here.");
